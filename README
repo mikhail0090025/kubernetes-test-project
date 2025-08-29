@@ -1,0 +1,6 @@
+In Power Shell:
+minikube start --driver=docker
+In folder ./my_service:
+& minikube -p minikube docker-env | Invoke-Expression
+docker build --network=host -t my-app:latest .
+kubectl apply -f deployment.yaml

@@ -1,0 +1,11 @@
+services:
+  myservice:
+    build: ./my_service
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: on-failure
+    ports:
+      - "8000:8000"
