@@ -1,6 +1,8 @@
 In Power Shell:
-minikube start --driver=docker
+minikube start --driver=docker --memory=5000 --cpus=2
 In folder ./my_service:
 & minikube -p minikube docker-env | Invoke-Expression
 docker build --network=host -t my-app:latest .
 kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+minikube service my-service
